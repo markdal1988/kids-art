@@ -5,18 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Kids' Art" />
+    <meta name="theme-color" content="#f4f1ea" />
     <meta name="robots" content="noindex" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="icon" type="image/png" href="./icon-192.png" />
     <title>Kids' Art</title>
-    <style>body{color:#37332d;background:#f4f1ea;margin:0;padding:32px 20px;font:18px/1.5 system-ui,sans-serif}main{max-width:480px;margin:auto}img{border-radius:8px;width:100%}button{color:#fff;background:#2f6f5e;border:0;border-radius:14px;width:100%;min-height:60px;margin-top:20px;font:600 20px system-ui,sans-serif}button:disabled{opacity:.5}</style>
-    <script type="module" crossorigin src="./index-BMnXTkKF.js"></script>
-  </head>
+    <script type="module" crossorigin src="./index-DfRDOoUd.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-CnkCNJJ8.css">
+  <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js" defer></script></head>
   <body>
     <main>
-      <h1>Save test</h1>
-      <p>Tap Save, then choose the Kids' Art shortcut.</p>
-      <img id="preview" alt="Test picture" />
-      <button id="save" disabled>Save</button>
-      <p id="status" role="status">Preparing the test picture…</p>
+      <p id="notice" role="alert" hidden></p>
+
+      <section id="start">
+        <h1>Kids' Art</h1>
+        <p>Lay the artwork flat on a darker surface, then take a photo from straight above.</p>
+        <label class="primary scan" for="photo">Scan artwork</label>
+        <input id="photo" type="file" accept="image/*" capture="environment" />
+      </section>
+
+      <section id="busy" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p role="status">Finding the artwork…</p>
+      </section>
+
+      <section id="corners" hidden>
+        <h2>Drag the corners to the edges of the paper</h2>
+        <div id="stage">
+          <canvas id="photo-view"></canvas>
+          <svg id="outline" aria-hidden="true"><polygon /></svg>
+          <button class="handle" type="button" aria-label="Corner 1"></button>
+          <button class="handle" type="button" aria-label="Corner 2"></button>
+          <button class="handle" type="button" aria-label="Corner 3"></button>
+          <button class="handle" type="button" aria-label="Corner 4"></button>
+          <canvas id="magnifier" width="240" height="240" hidden></canvas>
+        </div>
+        <button id="corners-done" class="primary" type="button">Done</button>
+        <button id="corners-restart" class="quiet" type="button">Start again</button>
+      </section>
+
+      <section id="review" hidden>
+        <div class="picture">
+          <canvas id="after"></canvas>
+          <canvas id="before" hidden></canvas>
+        </div>
+        <button id="compare" type="button">Hold to see the original</button>
+        <div class="row">
+          <button id="turn" type="button">Turn</button>
+          <button id="adjust" type="button">Adjust corners</button>
+        </div>
+        <label class="slider" for="strength">Clean-up
+          <input id="strength" type="range" min="0" max="100" value="70" />
+        </label>
+        <h2>Who made it?</h2>
+        <div id="children" class="names"></div>
+        <form id="add-child">
+          <input id="child-name" type="text" autocomplete="off" maxlength="60" placeholder="Child's name" aria-label="Child's name" />
+          <button type="submit">Add child</button>
+        </form>
+        <button id="remove-mode" class="quiet" type="button" aria-pressed="false">Remove a name</button>
+        <button id="save" class="primary" type="button" disabled>Save</button>
+        <p id="status" role="status">Tap a name to get the picture ready.</p>
+        <img id="fallback" alt="Finished picture" hidden />
+        <button id="again" class="quiet" type="button">Scan another</button>
+      </section>
     </main>
   </body>
 </html>

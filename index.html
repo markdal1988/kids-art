@@ -10,8 +10,8 @@
     <link rel="apple-touch-icon" href="./icon-180.png" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <title>Kids' Art</title>
-    <script type="module" crossorigin src="./index-BWpDNRkF.js"></script>
-    <link rel="stylesheet" crossorigin href="./index-kxzEoZGZ.css">
+    <script type="module" crossorigin src="./index-D6RoOajv.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-BDkreFwr.css">
   <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js" defer></script></head>
   <body>
     <main>
@@ -22,6 +22,9 @@
         <p>Lay the artwork flat on a darker surface, then take a photo from straight above.</p>
         <label class="primary scan" for="photo">Scan artwork</label>
         <input id="photo" type="file" accept="image/*" capture="environment" />
+        <label class="secondary scan" for="photos">Choose photos</label>
+        <input id="photos" type="file" accept="image/*" multiple />
+        <p class="hint">Got a pile? Snap them all with the Camera app first, then choose them together here.</p>
       </section>
 
       <section id="busy" hidden>
@@ -49,12 +52,16 @@
           <canvas id="after"></canvas>
           <canvas id="before" hidden></canvas>
         </div>
-        <h2>Who made it?</h2>
-        <div id="children" class="names"></div>
-        <form id="add-child">
+        <div id="who">
+          <h2>Who made it?</h2>
+          <div id="children" class="names"></div>
+          <button id="new-name" class="quiet" type="button">Add a new name</button>
+          <form id="add-child">
           <input id="child-name" type="text" autocomplete="off" maxlength="60" placeholder="Child's name" aria-label="Child's name" />
           <button type="submit">Add child</button>
-        </form>
+          </form>
+        </div>
+        <button id="edit-done" class="primary" type="button" hidden>Done</button>
         <button id="save" class="primary" type="button" disabled>Save</button>
         <p id="status" role="status">Tap a name, then Save.</p>
         <img id="fallback" alt="Finished picture" hidden />
@@ -69,6 +76,21 @@
           <input id="strength" type="range" min="0" max="100" value="70" />
         </label>
         <button id="remove-mode" class="quiet" type="button" aria-pressed="false">Remove a name</button>
+      </section>
+
+      <section id="batch" hidden>
+        <div id="grid"></div>
+        <p class="hint">One tap on a name labels every picture without one. To name just some, tap those pictures first.</p>
+        <button id="batch-leave" class="quiet" type="button">Start again</button>
+        <div id="batch-bar">
+          <div id="batch-tools" class="row" hidden>
+            <button id="batch-fix" type="button">Fix this one</button>
+            <button id="batch-drop" type="button">Leave out</button>
+          </div>
+          <div id="batch-who"></div>
+          <button id="batch-save" class="primary" type="button" disabled>Save all</button>
+          <p id="batch-status" role="status"></p>
+        </div>
       </section>
     </main>
   </body>

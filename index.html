@@ -10,8 +10,8 @@
     <link rel="apple-touch-icon" href="./icon-180.png" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <title>Kids' Art</title>
-    <script type="module" crossorigin src="./index-DfRDOoUd.js"></script>
-    <link rel="stylesheet" crossorigin href="./index-CnkCNJJ8.css">
+    <script type="module" crossorigin src="./index-BWpDNRkF.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-kxzEoZGZ.css">
   <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js" defer></script></head>
   <body>
     <main>
@@ -49,6 +49,17 @@
           <canvas id="after"></canvas>
           <canvas id="before" hidden></canvas>
         </div>
+        <h2>Who made it?</h2>
+        <div id="children" class="names"></div>
+        <form id="add-child">
+          <input id="child-name" type="text" autocomplete="off" maxlength="60" placeholder="Child's name" aria-label="Child's name" />
+          <button type="submit">Add child</button>
+        </form>
+        <button id="save" class="primary" type="button" disabled>Save</button>
+        <p id="status" role="status">Tap a name, then Save.</p>
+        <img id="fallback" alt="Finished picture" hidden />
+        <button id="again" class="quiet" type="button">Scan another</button>
+        <hr />
         <button id="compare" type="button">Hold to see the original</button>
         <div class="row">
           <button id="turn" type="button">Turn</button>
@@ -57,17 +68,7 @@
         <label class="slider" for="strength">Clean-up
           <input id="strength" type="range" min="0" max="100" value="70" />
         </label>
-        <h2>Who made it?</h2>
-        <div id="children" class="names"></div>
-        <form id="add-child">
-          <input id="child-name" type="text" autocomplete="off" maxlength="60" placeholder="Child's name" aria-label="Child's name" />
-          <button type="submit">Add child</button>
-        </form>
         <button id="remove-mode" class="quiet" type="button" aria-pressed="false">Remove a name</button>
-        <button id="save" class="primary" type="button" disabled>Save</button>
-        <p id="status" role="status">Tap a name to get the picture ready.</p>
-        <img id="fallback" alt="Finished picture" hidden />
-        <button id="again" class="quiet" type="button">Scan another</button>
       </section>
     </main>
   </body>

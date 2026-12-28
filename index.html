@@ -10,8 +10,8 @@
     <link rel="apple-touch-icon" href="./icon-180.png" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <title>Kids' Art</title>
-    <script type="module" crossorigin src="./index-D6RoOajv.js"></script>
-    <link rel="stylesheet" crossorigin href="./index-BDkreFwr.css">
+    <script type="module" crossorigin src="./index-CDVIQHt0.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-C6_FLVgF.css">
   <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js" defer></script></head>
   <body>
     <main>
@@ -60,6 +60,9 @@
           <input id="child-name" type="text" autocomplete="off" maxlength="60" placeholder="Child's name" aria-label="Child's name" />
           <button type="submit">Add child</button>
           </form>
+          <label class="day" for="day"><span id="day-label">Date</span>
+            <input id="day" type="date" />
+          </label>
         </div>
         <button id="edit-done" class="primary" type="button" hidden>Done</button>
         <button id="save" class="primary" type="button" disabled>Save</button>
@@ -80,12 +83,13 @@
 
       <section id="batch" hidden>
         <div id="grid"></div>
-        <p class="hint">One tap on a name labels every picture without one. To name just some, tap those pictures first.</p>
+        <p class="hint">One tap on a name labels every picture without one. To name or date just some, tap those pictures first.</p>
         <button id="batch-leave" class="quiet" type="button">Start again</button>
         <div id="batch-bar">
           <div id="batch-tools" class="row" hidden>
             <button id="batch-fix" type="button">Fix this one</button>
             <button id="batch-drop" type="button">Leave out</button>
+            <button id="batch-unselect" type="button">Unselect</button>
           </div>
           <div id="batch-who"></div>
           <button id="batch-save" class="primary" type="button" disabled>Save all</button>
